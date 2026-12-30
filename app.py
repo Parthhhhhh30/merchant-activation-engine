@@ -26,7 +26,7 @@ def config_value(name, default=None):
 
 
 BASE_ID = config_value("AIRTABLE_BASE_ID", "apppey78aejeyVjMD")
-AIRTABLE_TOKEN = config_value("AIRTABLE_TOKEN")
+AIRTABLE_TOKEN = config_value("AIRTABLE_TOKEN") if os.getenv("ENABLE_PRIVATE_AIRTABLE") == "true" else None
 ENABLE_LIVE_WRITE = str(config_value("ENABLE_LIVE_WRITE", "false")).strip().lower() in {
     "1",
     "true",

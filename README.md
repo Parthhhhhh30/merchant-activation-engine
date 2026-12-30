@@ -142,7 +142,7 @@ The corrected result for `APP-002` is **94.44% readiness with one blocker: Share
 
 ## Public-demo security
 
-The deployed Streamlit app is read-only by default. Airtable write-back is enabled only when both an Airtable token is configured and `ENABLE_LIVE_WRITE=true` is explicitly set. This prevents a public portfolio visitor from mutating the demo base.
+The public demo uses the bundled dataset. Only enable `ENABLE_PRIVATE_AIRTABLE=true` on a private instance. Airtable write-back is enabled only when both an Airtable token is configured and `ENABLE_LIVE_WRITE=true` is explicitly set. This prevents a public portfolio visitor from mutating the demo base.
 
 The Make scenario writes AI output to a separate review queue rather than treating it as an approved merchant communication.
 
@@ -158,6 +158,7 @@ streamlit run app.py
 Optional live Airtable mode:
 
 ```bash
+export ENABLE_PRIVATE_AIRTABLE="true"
 export AIRTABLE_TOKEN="..."
 export AIRTABLE_BASE_ID="apppey78aejeyVjMD"
 export ENABLE_LIVE_WRITE="false"
